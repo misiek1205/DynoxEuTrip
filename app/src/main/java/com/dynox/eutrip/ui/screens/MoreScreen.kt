@@ -18,11 +18,13 @@ import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.dynox.eutrip.BuildConfig
 import com.dynox.eutrip.R
@@ -53,6 +56,7 @@ fun MoreScreen(
     isDynoxInstalled: Boolean,
     onOpenDynox: () -> Unit,
     onToggleChecklist: (String) -> Unit,
+    onClearChecklist: () -> Unit,
     onThemeChange: (AppThemeMode) -> Unit,
     onTextSizeChange: (AppTextSizeMode) -> Unit,
     onLanguageChange: (AppLanguageMode) -> Unit,
@@ -84,11 +88,34 @@ fun MoreScreen(
 
         item {
             SectionCard {
-                Text(
-                    text = stringResource(R.string.checklist_title, checkedCount, items.size),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.testTag(EuTripTestTags.CHECKLIST_HEADER),
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.checklist_title, checkedCount, items.size),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.testTag(EuTripTestTags.CHECKLIST_HEADER),
+                    )
+                    if (checkedCount > 0) {
+                        TextButton(
+                            onClick = onClearChecklist,
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                            modifier = Modifier.testTag(EuTripTestTags.CHECKLIST_RESET_BTN),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.action_reset),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                    }
+                }
+                LinearProgressIndicator(
+                    progress = { checkedCount.toFloat() / items.size.coerceAtLeast(1) },
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 items.forEachIndexed { idx, entry ->
                     val checked = entry.id in prefs.checkedChecklistIds
@@ -110,11 +137,19 @@ fun MoreScreen(
                                 text = entry.title(lang),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
+                                textDecoration = if (checked) TextDecoration.LineThrough else TextDecoration.None,
+                                color = if (checked) {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
                             )
                             Text(
                                 text = entry.detail(lang),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(
+                                    alpha = if (checked) 0.7f else 1f,
+                                ),
                             )
                         }
                     }

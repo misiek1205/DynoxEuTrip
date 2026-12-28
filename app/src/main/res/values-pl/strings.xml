@@ -16,16 +16,21 @@
     <string name="speed_express">Ekspresowa</string>
     <string name="speed_motorway">Autostrada</string>
     <string name="speed_no_limit">Brak*</string>
+    <string name="speed_no_limit_footnote">* Zalecane 130 km/h (chyba że znak stanowi inaczej)</string>
+    <string name="country_change_btn">Zmień kraj</string>
+    <string name="country_picker_title">Wybierz kraj (12)</string>
+    <string name="country_vignette_shortcut">Winiety i opłaty</string>
     <string name="alcohol_drl_title">Alkohol i światła</string>
     <string name="bac_general">Kierowcy: %.1f‰</string>
     <string name="bac_novice">Początkujący / młodzi: %.1f‰</string>
+    <string name="bac_zero_badge">0,0‰ — zero tolerancji</string>
     <string name="drl_label">Światła do jazdy dziennej</string>
     <string name="gear_title">Wyposażenie i opony zimowe</string>
     <string name="winter_label">Opony zimowe</string>
     <string name="eco_title">Strefy ekologiczne i uwaga</string>
     <string name="verified_badge">Katalog v%1$s · zweryfikowano %2$s</string>
-    <string name="open_official_source">Oficjalne źródło</string>
-    <string name="dial_112">Zadzwoń 112 (Alarmowy)</string>
+    <string name="open_official_source">Źródło</string>
+    <string name="dial_112">Alarmowy 112</string>
 
     <string name="vig_title">Winiety i opłaty</string>
     <string name="vig_subtitle">Wyłącznie oficjalne sklepy — zero prowizji pośredników</string>
@@ -45,6 +50,9 @@
     <string name="vig_evig_badge">e-Winieta</string>
     <string name="vig_ch_trailer_note">+ druga winieta na przyczepę wliczona</string>
     <string name="vig_none_selected">Zaznacz kraje poniżej, aby policzyć koszt winiet na trasę.</string>
+    <string name="vig_group_evig">Kraje z e-winietą (zaznacz na trasę)</string>
+    <string name="vig_group_other">Bramki odcinkowe i drogi bezpłatne</string>
+    <string name="action_reset">Wyczyść</string>
 
     <string name="fines_title">Taryfikator mandatów PL 2026</string>
     <string name="fines_subtitle">Prędkość, recydywa 2× i punkty karne</string>
@@ -67,14 +75,14 @@
     <string name="dynox_promo_cta_open">Otwórz Dynox</string>
     <string name="dynox_promo_cta_install">Pobierz Dynox z Play</string>
     <string name="more_appearance">Wygląd</string>
-    <string name="theme_system">Systemowy</string>
+    <string name="theme_system">Auto</string>
     <string name="theme_dark">Ciemny</string>
     <string name="theme_light">Jasny</string>
     <string name="more_text_size">Rozmiar tekstu</string>
     <string name="text_size_standard">Standardowy</string>
     <string name="text_size_large">Duży</string>
     <string name="more_language">Język</string>
-    <string name="lang_system">Systemowy</string>
+    <string name="lang_system">Auto</string>
     <string name="lang_pl">PL</string>
     <string name="lang_en">EN</string>
     <string name="lang_de">DE</string>

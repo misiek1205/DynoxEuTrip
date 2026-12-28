@@ -150,6 +150,7 @@ fun EuTripApp(
                         selectedCountryCode = prefs.selectedCountryCode,
                         lang = lang,
                         onSelectCountry = { scope.launch { preferences.setSelectedCountryCode(it) } },
+                        onGoToVignettes = { activeTabName = EuTripTab.VIGNETTES.name },
                         modifier = Modifier.padding(innerPadding),
                     )
                     EuTripTab.VIGNETTES -> VignettesScreen(
@@ -157,6 +158,7 @@ fun EuTripApp(
                         selectedCountryCodes = prefs.vignetteCountryCodes,
                         lang = lang,
                         onToggleCountry = { scope.launch { preferences.toggleVignetteCountry(it) } },
+                        onClearCountries = { scope.launch { preferences.clearVignetteCountries() } },
                         modifier = Modifier.padding(innerPadding),
                     )
                     EuTripTab.FINES -> FinesScreen(
@@ -171,6 +173,7 @@ fun EuTripApp(
                         isDynoxInstalled = isDynoxInstalled,
                         onOpenDynox = onOpenDynox,
                         onToggleChecklist = { scope.launch { preferences.toggleChecklistItem(it) } },
+                        onClearChecklist = { scope.launch { preferences.clearChecklist() } },
                         onThemeChange = { scope.launch { preferences.setThemeMode(it) } },
                         onTextSizeChange = { scope.launch { preferences.setTextSizeMode(it) } },
                         onLanguageChange = { scope.launch { preferences.setLanguageMode(it) } },

@@ -21,7 +21,7 @@ data class UserPreferences(
     val themeMode: AppThemeMode = AppThemeMode.DARK,
     val textSizeMode: AppTextSizeMode = AppTextSizeMode.STANDARD,
     val languageMode: AppLanguageMode = AppLanguageMode.SYSTEM,
-    val selectedCountryCode: String = "AT",
+    val selectedCountryCode: String = "PL",
     val vignetteCountryCodes: Set<String> = setOf("CZ", "AT", "SI"),
     val checkedChecklistIds: Set<String> = emptySet(),
 )
@@ -33,7 +33,9 @@ interface EuTripPreferences {
     suspend fun setLanguageMode(mode: AppLanguageMode)
     suspend fun setSelectedCountryCode(code: String)
     suspend fun toggleVignetteCountry(code: String)
+    suspend fun clearVignetteCountries()
     suspend fun toggleChecklistItem(id: String)
+    suspend fun clearChecklist()
 }
 
 private val Context.euTripDataStore: DataStore<Preferences> by preferencesDataStore(name = "dynox_eutrip_prefs")
@@ -56,7 +58,7 @@ class DataStoreEuTripPreferences(private val context: Context) : EuTripPreferenc
                 .getOrDefault(AppTextSizeMode.STANDARD),
             languageMode = runCatching { AppLanguageMode.valueOf(p[Keys.LANGUAGE].orEmpty()) }
                 .getOrDefault(AppLanguageMode.SYSTEM),
-            selectedCountryCode = p[Keys.SELECTED_COUNTRY]?.takeIf { it.isNotBlank() } ?: "AT",
+            selectedCountryCode = p[Keys.SELECTED_COUNTRY]?.takeIf { it.isNotBlank() } ?: "PL",
             vignetteCountryCodes = p[Keys.VIGNETTE_COUNTRIES] ?: setOf("CZ", "AT", "SI"),
             checkedChecklistIds = p[Keys.CHECKLIST].orEmpty(),
         )
@@ -86,11 +88,23 @@ class DataStoreEuTripPreferences(private val context: Context) : EuTripPreferenc
         }
     }
 
+    override suspend fun clearVignetteCountries() {
+        context.euTripDataStore.edit { prefs ->
+            prefs[Keys.VIGNETTE_COUNTRIES] = emptySet()
+        }
+    }
+
     override suspend fun toggleChecklistItem(id: String) {
         context.euTripDataStore.edit { prefs ->
             val current = prefs[Keys.CHECKLIST].orEmpty().toMutableSet()
             if (!current.add(id)) current.remove(id)
             prefs[Keys.CHECKLIST] = current
+        }
+    }
+
+    override suspend fun clearChecklist() {
+        context.euTripDataStore.edit { prefs ->
+            prefs[Keys.CHECKLIST] = emptySet()
         }
     }
 }
@@ -121,9 +135,17 @@ class InMemoryEuTripPreferences(initial: UserPreferences = UserPreferences()) : 
         state.value = state.value.copy(vignetteCountryCodes = next)
     }
 
+    override suspend fun clearVignetteCountries() {
+        state.value = state.value.copy(vignetteCountryCodes = emptySet())
+    }
+
     override suspend fun toggleChecklistItem(id: String) {
         val next = state.value.checkedChecklistIds.toMutableSet()
         if (!next.add(id)) next.remove(id)
         state.value = state.value.copy(checkedChecklistIds = next)
+    }
+
+    override suspend fun clearChecklist() {
+        state.value = state.value.copy(checkedChecklistIds = emptySet())
     }
 }

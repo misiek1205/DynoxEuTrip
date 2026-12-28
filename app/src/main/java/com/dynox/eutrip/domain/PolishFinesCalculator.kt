@@ -21,7 +21,7 @@ object PolishFinesCalculator {
         val bracket = brackets.firstOrNull { it.id == selectedBracketId } ?: brackets.first()
         val recidivismPln = bracket.recidivismPln
         val recidivismApplied = isRecidivism && recidivismPln != null
-        val fine = if (recidivismApplied && recidivismPln != null) recidivismPln else bracket.finePln
+        val fine = if (isRecidivism) recidivismPln ?: bracket.finePln else bracket.finePln
         val suspended = isBuiltUpOrSingleCarriageway && bracket.licenseLossRisk
         return SpeedFineResult(
             bracket = bracket,

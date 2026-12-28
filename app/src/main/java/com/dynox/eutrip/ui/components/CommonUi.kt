@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.dynox.eutrip.R
 
 object EuTripTestTags {
@@ -45,21 +46,24 @@ object EuTripTestTags {
     const val MODE_CAR = "mode_car"
     const val MODE_TRAILER = "mode_trailer"
     const val SPEED_MOTORWAY = "speed_motorway"
-    const val COUNTRY_CHIP_PREFIX = "country_chip_"
+    const val SPEED_NO_LIMIT_NOTE = "speed_no_limit_note"
+    const val COUNTRY_SELECTOR_CARD = "country_selector_card"
+    const val COUNTRY_PICKER_SHEET = "country_picker_sheet"
+    const val COUNTRY_OPTION_PREFIX = "country_option_"
 
     const val VIG_TOTAL = "vig_total"
     const val VIG_TRAILER_SWITCH = "vig_trailer_switch"
+    const val VIG_RESET_BTN = "vig_reset_btn"
     const val VIG_TOGGLE_PREFIX = "vig_toggle_"
-    const val VIG_DURATION_PREFIX = "vig_duration_"
 
     const val FINE_BRACKET_PREFIX = "fine_bracket_"
     const val FINE_RECIDIVISM_SWITCH = "fine_recidivism_switch"
-    const val FINE_BUILT_UP_SWITCH = "fine_built_up_switch"
     const val FINE_RESULT_AMOUNT = "fine_result_amount"
     const val FINE_RESULT_POINTS = "fine_result_points"
     const val FINE_LICENSE_LOSS_ALERT = "fine_license_loss_alert"
 
     const val CHECKLIST_HEADER = "checklist_header"
+    const val CHECKLIST_RESET_BTN = "checklist_reset_btn"
     const val CHECKLIST_ITEM_PREFIX = "checklist_item_"
     const val LANG_PL = "lang_pl"
     const val LANG_EN = "lang_en"
@@ -101,7 +105,7 @@ fun SpeedBadgeTile(
             .clip(RoundedCornerShape(14.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .semantics(mergeDescendants = true) {}
-            .padding(vertical = 10.dp, horizontal = 6.dp),
+            .padding(vertical = 10.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -129,9 +133,10 @@ fun SpeedBadgeTile(
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
+            lineHeight = 13.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            maxLines = 1,
+            maxLines = 2,
         )
     }
 }
