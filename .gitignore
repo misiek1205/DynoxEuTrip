@@ -1,0 +1,25 @@
+# Gradle & build outputs
+.gradle/
+build/
+**/build/
+
+# Local config & secrets
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+.kotlin/
+.cxx/
+captures/
+
+# OS & temp
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+__pycache__/
+*.pyc
