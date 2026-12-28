@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import socket
 import sys
 import urllib.error
 import urllib.parse
@@ -24,6 +25,7 @@ BLOCKED_BROKER_DOMAINS = (
 )
 MAX_AGE_DAYS = 180
 SOFT_WAF_CODES = {403, 429}
+SOFT_TIMEOUT_WAF_HOSTS = {"evinjeta.dars.si"}
 
 
 def validate_catalog(data: dict, today: dt.date | None = None) -> tuple[list[str], list[str]]:
@@ -94,32 +96,69 @@ def collect_urls(data: dict) -> list[str]:
     return seen
 
 
-def classify_http_result(url: str, status: int | None, err_msg: str | None = None) -> tuple[str, str]:
+def classify_http_result(
+    url: str,
+    status: int | None,
+    err_msg: str | None = None,
+    is_timeout: bool = False,
+    dns_ok: bool = False,
+) -> tuple[str, str]:
     if status is not None:
         if 200 <= status < 400:
             return "OK", f"HTTP {status} -> {url}"
         if status in SOFT_WAF_CODES:
             return "WARN", f"HTTP {status} (WAF/bot filter, verify manually) -> {url}"
         return "ERROR", f"HTTP {status} -> {url}"
+    host = urllib.parse.urlparse(url).netloc.lower()
+    if is_timeout and dns_ok and host in SOFT_TIMEOUT_WAF_HOSTS:
+        return "WARN", f"Timeout from cloud runner (DNS OK, known WAF/geo-filtered host; verify manually) -> {url}"
     return "ERROR", f"Network/DNS error ({err_msg}) -> {url}"
 
 
-def check_url_live(url: str, timeout: int = 12) -> tuple[str, str]:
+def _is_dns_resolvable(host: str) -> bool:
+    try:
+        socket.getaddrinfo(host, 443)
+        return True
+    except OSError:
+        return False
+
+
+def _is_timeout_error(err: BaseException) -> bool:
+    if isinstance(err, (TimeoutError, socket.timeout)):
+        return True
+    if isinstance(err, urllib.error.URLError) and isinstance(err.reason, (TimeoutError, socket.timeout)):
+        return True
+    return "timed out" in str(err).lower()
+
+
+def check_url_live(url: str, timeout: int = 15, retries: int = 2) -> tuple[str, str]:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; DynoxCatalogMonitor/1.0; +https://autoai-labs.com)",
+            "User-Agent": (
+                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ),
             "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9",
         },
         method="GET",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return classify_http_result(url, resp.status)
-    except urllib.error.HTTPError as e:
-        return classify_http_result(url, e.code)
-    except Exception as e:  # noqa: BLE001
-        return classify_http_result(url, None, str(e))
+    last_err: BaseException | None = None
+    for attempt in range(max(1, retries)):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return classify_http_result(url, resp.status)
+        except urllib.error.HTTPError as e:
+            return classify_http_result(url, e.code)
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            if not _is_timeout_error(e) or attempt + 1 >= max(1, retries):
+                break
+    is_timeout = last_err is not None and _is_timeout_error(last_err)
+    host = urllib.parse.urlparse(url).netloc.lower()
+    dns_ok = _is_dns_resolvable(host) if is_timeout and host else False
+    return classify_http_result(url, None, str(last_err), is_timeout=is_timeout, dns_ok=dns_ok)
 
 
 def main(argv: list[str] | None = None) -> int:

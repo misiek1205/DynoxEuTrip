@@ -38,6 +38,20 @@ class CatalogMonitorTests(unittest.TestCase):
         self.assertEqual(monitor.classify_http_result("https://a.gov", 404)[0], "ERROR")
         self.assertEqual(monitor.classify_http_result("https://a.gov", None, "DNS fail")[0], "ERROR")
 
+    def test_classifies_known_waf_timeout_vs_dns_error(self) -> None:
+        self.assertEqual(
+            monitor.classify_http_result("https://evinjeta.dars.si/", None, "timed out", is_timeout=True, dns_ok=True)[0],
+            "WARN",
+        )
+        self.assertEqual(
+            monitor.classify_http_result("https://evinjeta.dars.si/", None, "timed out", is_timeout=True, dns_ok=False)[0],
+            "ERROR",
+        )
+        self.assertEqual(
+            monitor.classify_http_result("https://edalnice.gov.cz/", None, "timed out", is_timeout=True, dns_ok=True)[0],
+            "ERROR",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
