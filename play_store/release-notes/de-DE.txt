@@ -1,0 +1,5 @@
+Erstes Produktions-Release (Katalog 2026.12):
+• Offline-Verkehrsregeln für 12 Länder (Pkw & Anhänger, Alkohol, Ausrüstung, Umweltzonen).
+• Vignetten-Routenrechner 2026 (EUR/PLN) nur mit offiziellen Shop-Links.
+• Polnischer Bußgeldkatalog 2026 mit 2× Wiederholung & Fahrverbot-Hinweis.
+• Checkliste, Dunkel-/Hell-Design & Sprachwahl PL/EN/DE.

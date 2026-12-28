@@ -1,0 +1,5 @@
+Initial production release (catalog 2026.12):
+• Offline driving rules for 12 European countries (car & trailer limits, alcohol, gear, eco zones).
+• 2026 e-vignette route estimator (EUR/PLN) with official government store links only.
+• Polish 2026 speeding fine & penalty points calculator (2× recidivism & 3-month suspension warning).
+• Pre-trip checklist, dark/light theme & PL/EN/DE language switcher.

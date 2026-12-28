@@ -1,0 +1,15 @@
+Planning a road trip across Europe? Dynox EU Trip & Vignettes puts essential driving rules, 2026 official e-vignette prices, and the Polish fine tariff in one calm, uncluttered app — 100% offline, with zero ads and zero reseller markup.
+
+• Driving rules for 12 European countries (offline)
+Poland, Germany, Czechia, Slovakia, Austria, Croatia, Italy, France, Switzerland, Slovenia, Hungary and the Netherlands. Check speed limits for cars and cars with trailers, alcohol limits, daytime lights, mandatory safety gear, winter tire rules and low-emission zones (Umweltplakette, Crit'Air, ZTL, LEZ).
+
+• Official 2026 vignettes & route estimator
+Estimate total vignette cost across your selected countries in EUR and PLN (1 day, 10 days, 1 month, annual), including Switzerland's second-vignette rule for trailers. Every store link points directly to the official government/operator portal (eDálnice, eznamka, ASFINAG, DARS, NÚSZ, Via, e-TOLL, HAC, Autostrade, Vinci) — no third-party broker fees.
+
+• Polish 2026 fine tariff calculator
+Select a speeding bracket to see the exact fine, penalty points, 2× recidivism (repeat offense within 2 years), and 3-month license suspension warning above 50 km/h, plus a direct link to check points on gov.pl.
+
+• Pre-trip checklist & privacy-first design
+Check off 8 essential pre-trip steps stored locally. Zero INTERNET permission, zero accounts, zero ads, zero tracking. Official source URLs and catalog freshness are checked weekly by GitHub Actions.
+
+Disclaimer: Provided for convenience from official sources. Road signs and official portals always take precedence.

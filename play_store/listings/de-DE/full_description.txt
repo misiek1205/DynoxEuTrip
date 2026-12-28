@@ -1,0 +1,15 @@
+Mit dem Auto oder Anhänger durch Europa? Dynox EU-Reise & Vignetten bündelt Verkehrsregeln, offizielle E-Vignetten-Preise 2026 und den polnischen Bußgeldkatalog in einer übersichtlichen App — 100 % offline, werbefrei und ohne Vermittlergebühren.
+
+• Verkehrsregeln für 12 Länder (offline)
+Polen, Deutschland, Tschechien, Slowakei, Österreich, Kroatien, Italien, Frankreich, Schweiz, Slowenien, Ungarn und Niederlande. Tempolimits (Pkw & mit Anhänger), Promillegrenzen, Tagfahrlicht, Pflichtausrüstung, Winterreifenpflicht und Umweltzonen (Umweltplakette, Crit'Air, ZTL, SCT).
+
+• Offizielle Vignetten 2026 & Routenrechner
+Schätze die Gesamtkosten deiner Route in EUR und PLN (1 Tag, 10 Tage, 1 Monat, Jahr) inklusive der zweiten Vignette für Anhänger in der Schweiz. Alle Links führen direkt zu den offiziellen Betreiberportalen (eDálnice, eznamka, ASFINAG, DARS, NÚSZ, Via, e-TOLL, HAC, Autostrade, Vinci) — ohne Aufschläge.
+
+• Polnischer Bußgeldkatalog 2026
+Berechne Bußgeld, Punkte, 2× Wiederholungszuschlag (innerhalb von 2 Jahren) und den Hinweis auf 3 Monate Fahrverbot ab >50 km/h zu schnell. Mit direktem Link zur Punkteabfrage auf gov.pl.
+
+• Checkliste & Datenschutz
+8 Punkte vor der Abfahrt lokal gespeichert. Keine INTERNET-Berechtigung, kein Konto, keine Werbung, kein Tracking. Offizielle Links werden wöchentlich per GitHub Actions überprüft.
+
+Hinweis: Alle Angaben ohne Gewähr. Verkehrszeichen und offizielle Betreiberportale gelten vorrangig.

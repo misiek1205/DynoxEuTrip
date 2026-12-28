@@ -1,0 +1,88 @@
+<resources>
+    <string name="app_name">Dynox EU Trip &amp; Rules</string>
+
+    <string name="nav_countries">EU Rules</string>
+    <string name="nav_vignettes">Vignettes</string>
+    <string name="nav_fines">Fines PL</string>
+    <string name="nav_more">Trip</string>
+
+    <string name="countries_title">EU Driving Rules</string>
+    <string name="countries_subtitle">Offline speed limits, alcohol, gear &amp; eco zones</string>
+    <string name="mode_car">Car</string>
+    <string name="mode_trailer">With trailer</string>
+    <string name="speed_title">Speed limits (km/h)</string>
+    <string name="speed_urban">Urban</string>
+    <string name="speed_rural">Rural</string>
+    <string name="speed_express">Express</string>
+    <string name="speed_motorway">Motorway</string>
+    <string name="speed_no_limit">No limit*</string>
+    <string name="alcohol_drl_title">Alcohol &amp; lights</string>
+    <string name="bac_general">Drivers: %.1f‰</string>
+    <string name="bac_novice">Novice / young: %.1f‰</string>
+    <string name="drl_label">Daytime lights</string>
+    <string name="gear_title">Mandatory equipment &amp; winter</string>
+    <string name="winter_label">Winter tires</string>
+    <string name="eco_title">Eco zones &amp; key tip</string>
+    <string name="verified_badge">Catalog v%1$s · verified %2$s</string>
+    <string name="open_official_source">Official source</string>
+    <string name="dial_112">Call 112 (Emergency)</string>
+
+    <string name="vig_title">Vignettes &amp; Tolls</string>
+    <string name="vig_subtitle">Official government stores only — zero reseller fees</string>
+    <string name="vig_warning_title">Avoid third-party markup</string>
+    <string name="vig_warning_body">Links below go directly to official national toll operators. Never overpay on broker ads.</string>
+    <string name="vig_calc_title">Trip cost estimator</string>
+    <string name="vig_duration_1d">1 day</string>
+    <string name="vig_duration_10d">10 days</string>
+    <string name="vig_duration_1m">1 month</string>
+    <string name="vig_duration_1y">Annual</string>
+    <string name="vig_trailer_toggle">Include trailer (CH requires 2nd vignette)</string>
+    <string name="vig_est_total">Estimated total: %1$.2f EUR (≈ %2$.0f PLN)</string>
+    <string name="vig_fx_note">Reference FX rates (%s). Always verify exact price at official checkout.</string>
+    <string name="vig_open_shop">Official store</string>
+    <string name="vig_free_badge">Free ≤3.5 t</string>
+    <string name="vig_distance_badge">Distance toll</string>
+    <string name="vig_evig_badge">e-Vignette</string>
+    <string name="vig_ch_trailer_note">+ separate trailer vignette included</string>
+    <string name="vig_none_selected">Tap countries below to estimate your route vignette cost.</string>
+
+    <string name="fines_title">Polish Fine Tariff 2026</string>
+    <string name="fines_subtitle">Speeding calculator, recidivism 2× &amp; penalty points</string>
+    <string name="fines_over_label">Over the speed limit</string>
+    <string name="fines_recidivism">Recidivism (repeat within 2 yrs = 2×)</string>
+    <string name="fines_built_up">Built-up or 1-carriageway 2-way road</string>
+    <string name="fines_result_fine">%d PLN</string>
+    <string name="fines_result_points">%d pts</string>
+    <string name="fines_recidivism_badge">2× recidivism applied</string>
+    <string name="fines_license_loss">3-month license suspension applies (&gt;50 km/h over limit)!</string>
+    <string name="fines_limits_note">Point limit: 24 pts (20 pts in first year). Expire 12 months after payment date.</string>
+    <string name="fines_common_title">Other high-fine offenses</string>
+    <string name="fines_check_points_btn">Check your points (gov.pl)</string>
+
+    <string name="more_title">Trip Checklist &amp; More</string>
+    <string name="checklist_title">Pre-trip checklist (%1$d / %2$d)</string>
+    <string name="dynox_promo_tag">Dynox Ecosystem</string>
+    <string name="more_dynox_title">Check your car before a long trip</string>
+    <string name="more_dynox_body">Scan ECU fault codes, live coolant temp, battery health &amp; fuel trims with Dynox OBD2 Scanner before crossing borders.</string>
+    <string name="dynox_promo_cta_open">Open Dynox</string>
+    <string name="dynox_promo_cta_install">Get Dynox on Play</string>
+    <string name="more_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="more_text_size">Text size</string>
+    <string name="text_size_standard">Standard</string>
+    <string name="text_size_large">Large</string>
+    <string name="more_language">Language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_pl">PL</string>
+    <string name="lang_en">EN</string>
+    <string name="lang_de">DE</string>
+    <string name="more_apps_title">More free Dynox offline apps</string>
+    <string name="more_offline_title">Offline data &amp; automated monitoring</string>
+    <string name="more_offline_body">All rules, prices and calculators work 100% offline with zero INTERNET permission, zero ads and zero tracking. Official links are monitored weekly by GitHub Actions.</string>
+    <string name="more_privacy_policy">Privacy policy (autoai-labs.com)</string>
+    <string name="more_disclaimer_title">Legal notice</string>
+    <string name="more_disclaimer_body">Data is compiled from official sources for convenience and may change during the year. Road signs and official portals always take precedence.</string>
+    <string name="more_version">Version %1$s · Catalog %2$s (%3$s)</string>
+</resources>

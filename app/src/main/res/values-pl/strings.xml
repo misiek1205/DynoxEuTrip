@@ -1,0 +1,88 @@
+<resources>
+    <string name="app_name">Dynox Podróż UE &amp; Winiety</string>
+
+    <string name="nav_countries">Kraje UE</string>
+    <string name="nav_vignettes">Winiety</string>
+    <string name="nav_fines">Mandaty PL</string>
+    <string name="nav_more">Wyjazd</string>
+
+    <string name="countries_title">Przepisy drogowe UE</string>
+    <string name="countries_subtitle">Offline limity, alkohol, wyposażenie i strefy eko</string>
+    <string name="mode_car">Osobowe</string>
+    <string name="mode_trailer">Z przyczepą</string>
+    <string name="speed_title">Limity prędkości (km/h)</string>
+    <string name="speed_urban">Miasto</string>
+    <string name="speed_rural">Poza miastem</string>
+    <string name="speed_express">Ekspresowa</string>
+    <string name="speed_motorway">Autostrada</string>
+    <string name="speed_no_limit">Brak*</string>
+    <string name="alcohol_drl_title">Alkohol i światła</string>
+    <string name="bac_general">Kierowcy: %.1f‰</string>
+    <string name="bac_novice">Początkujący / młodzi: %.1f‰</string>
+    <string name="drl_label">Światła do jazdy dziennej</string>
+    <string name="gear_title">Wyposażenie i opony zimowe</string>
+    <string name="winter_label">Opony zimowe</string>
+    <string name="eco_title">Strefy ekologiczne i uwaga</string>
+    <string name="verified_badge">Katalog v%1$s · zweryfikowano %2$s</string>
+    <string name="open_official_source">Oficjalne źródło</string>
+    <string name="dial_112">Zadzwoń 112 (Alarmowy)</string>
+
+    <string name="vig_title">Winiety i opłaty</string>
+    <string name="vig_subtitle">Wyłącznie oficjalne sklepy — zero prowizji pośredników</string>
+    <string name="vig_warning_title">Nie przepłacaj u pośredników</string>
+    <string name="vig_warning_body">Linki poniżej prowadzą prosto do oficjalnych rządowych operatorów dróg bez marży.</string>
+    <string name="vig_calc_title">Kalkulator trasy (winiety)</string>
+    <string name="vig_duration_1d">1 dzień</string>
+    <string name="vig_duration_10d">10 dni</string>
+    <string name="vig_duration_1m">1 mies.</string>
+    <string name="vig_duration_1y">Roczna</string>
+    <string name="vig_trailer_toggle">Z przyczepą (CH wymaga 2. winiety)</string>
+    <string name="vig_est_total">Szacowany koszt: %1$.2f EUR (≈ %2$.0f zł)</string>
+    <string name="vig_fx_note">Kursy orientacyjne (%s). Dokładną kwotę sprawdź w oficjalnym sklepie.</string>
+    <string name="vig_open_shop">Oficjalny sklep</string>
+    <string name="vig_free_badge">Bezpłatne ≤3,5 t</string>
+    <string name="vig_distance_badge">Bramki / dystans</string>
+    <string name="vig_evig_badge">e-Winieta</string>
+    <string name="vig_ch_trailer_note">+ druga winieta na przyczepę wliczona</string>
+    <string name="vig_none_selected">Zaznacz kraje poniżej, aby policzyć koszt winiet na trasę.</string>
+
+    <string name="fines_title">Taryfikator mandatów PL 2026</string>
+    <string name="fines_subtitle">Prędkość, recydywa 2× i punkty karne</string>
+    <string name="fines_over_label">Przekroczenie prędkości</string>
+    <string name="fines_recidivism">Recydywa (ponownie w ciągu 2 lat = 2×)</string>
+    <string name="fines_built_up">Teren zabudowany lub jednojezdniowa 2-kier.</string>
+    <string name="fines_result_fine">%d zł</string>
+    <string name="fines_result_points">%d pkt</string>
+    <string name="fines_recidivism_badge">Naliczono recydywę 2×</string>
+    <string name="fines_license_loss">Ryzyko utraty prawa jazdy na 3 miesiące (&gt;50 km/h)!</string>
+    <string name="fines_limits_note">Limit punktów: 24 pkt (20 pkt w 1. roku). Kasują się po 12 mies. od opłacenia mandatu.</string>
+    <string name="fines_common_title">Inne najdroższe wykroczenia</string>
+    <string name="fines_check_points_btn">Sprawdź punkty karne (gov.pl)</string>
+
+    <string name="more_title">Checklista wyjazdu i więcej</string>
+    <string name="checklist_title">Przed trasą (%1$d / %2$d)</string>
+    <string name="dynox_promo_tag">Ekosystem Dynox</string>
+    <string name="more_dynox_title">Sprawdź auto przed długą trasą</string>
+    <string name="more_dynox_body">Odczytaj błędy ECU, temp. cieczy, stan akumulatora i korekty paliwa w Dynox OBD2 Scanner zanim wyjedziesz za granicę.</string>
+    <string name="dynox_promo_cta_open">Otwórz Dynox</string>
+    <string name="dynox_promo_cta_install">Pobierz Dynox z Play</string>
+    <string name="more_appearance">Wygląd</string>
+    <string name="theme_system">Systemowy</string>
+    <string name="theme_dark">Ciemny</string>
+    <string name="theme_light">Jasny</string>
+    <string name="more_text_size">Rozmiar tekstu</string>
+    <string name="text_size_standard">Standardowy</string>
+    <string name="text_size_large">Duży</string>
+    <string name="more_language">Język</string>
+    <string name="lang_system">Systemowy</string>
+    <string name="lang_pl">PL</string>
+    <string name="lang_en">EN</string>
+    <string name="lang_de">DE</string>
+    <string name="more_apps_title">Pozostałe darmowe aplikacje Dynox</string>
+    <string name="more_offline_title">Dane offline i automatyczny monitoring</string>
+    <string name="more_offline_body">Wszystkie przepisy, ceny i kalkulatory działają 100% offline — zero uprawnienia INTERNET, zero reklam i zero śledzenia. Oficjalne linki są monitorowane co tydzień przez GitHub Actions.</string>
+    <string name="more_privacy_policy">Polityka prywatności (autoai-labs.com)</string>
+    <string name="more_disclaimer_title">Nota informacyjna</string>
+    <string name="more_disclaimer_body">Dane pochodzą z oficjalnych źródeł i mają charakter pomocniczy. Zawsze obowiązują znaki drogowe oraz aktualne taryfy operatorów.</string>
+    <string name="more_version">Wersja %1$s · Katalog %2$s (%3$s)</string>
+</resources>
