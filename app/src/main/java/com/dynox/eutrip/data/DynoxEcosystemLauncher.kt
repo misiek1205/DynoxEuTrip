@@ -2,8 +2,8 @@ package com.dynox.eutrip.data
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.runtime.Immutable
+import androidx.core.net.toUri
 import com.dynox.eutrip.domain.AppLang
 
 @Immutable
@@ -103,7 +103,7 @@ object DynoxEcosystemLauncher {
         }
         val market = Intent(
             Intent.ACTION_VIEW,
-            Uri.parse("https://play.google.com/store/apps/details?id=$packageId"),
+            "https://play.google.com/store/apps/details?id=$packageId".toUri(),
         ).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
@@ -111,14 +111,14 @@ object DynoxEcosystemLauncher {
     }
 
     fun dialEmergency(context: Context, number: String = "112") {
-        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number")).apply {
+        val intent = Intent(Intent.ACTION_DIAL, "tel:$number".toUri()).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         runCatching { context.startActivity(intent) }
     }
 
     fun openUrl(context: Context, url: String) {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+        val intent = Intent(Intent.ACTION_VIEW, url.toUri()).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         runCatching { context.startActivity(intent) }

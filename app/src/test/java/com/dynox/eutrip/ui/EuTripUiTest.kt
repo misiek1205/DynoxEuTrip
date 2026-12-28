@@ -37,7 +37,7 @@ class EuTripUiTest {
     }
 
     @Test
-    fun switchesCountryAndTrailerSpeedLimit() {
+    fun switchesCountryViaBottomSheetAndTrailerSpeedLimit() {
         val prefs = InMemoryEuTripPreferences()
         composeRule.setContent {
             EuTripApp(
@@ -48,19 +48,34 @@ class EuTripUiTest {
             )
         }
 
-        // Default AT car motorway is 130
+        // Default pinned selector shows Poland and motorway 140
+        composeRule.onNodeWithTag(EuTripTestTags.COUNTRY_SELECTOR_CARD).assertTextContains("Poland", substring = true)
+        composeRule.onNodeWithTag(EuTripTestTags.SPEED_MOTORWAY).assertTextContains("140", substring = true)
+
+        // Open bottom sheet picker and pick Austria
+        composeRule.onNodeWithTag(EuTripTestTags.COUNTRY_SELECTOR_CARD).performClick()
+        composeRule.onNodeWithTag(EuTripTestTags.COUNTRY_PICKER_SHEET).assertIsDisplayed()
+        composeRule.onNodeWithTag("${EuTripTestTags.COUNTRY_OPTION_PREFIX}AT").performClick()
+
+        composeRule.onNodeWithTag(EuTripTestTags.COUNTRY_SELECTOR_CARD).assertTextContains("Austria", substring = true)
         composeRule.onNodeWithTag(EuTripTestTags.SPEED_MOTORWAY).assertTextContains("130", substring = true)
+
         composeRule.onNodeWithTag(EuTripTestTags.MODE_TRAILER).performClick()
         composeRule.onNodeWithTag(EuTripTestTags.SPEED_MOTORWAY).assertTextContains("80", substring = true)
 
-        // Switch to Germany car mode -> no limit
-        composeRule.onNodeWithTag("${EuTripTestTags.COUNTRY_CHIP_PREFIX}DE").performClick()
+        // Open bottom sheet picker again and pick Germany -> car mode -> no limit + footnote
+        composeRule.onNodeWithTag(EuTripTestTags.COUNTRY_SELECTOR_CARD).performClick()
+        composeRule.onNodeWithTag(EuTripTestTags.COUNTRY_PICKER_SHEET).assertIsDisplayed()
+        composeRule.onNodeWithTag("${EuTripTestTags.COUNTRY_OPTION_PREFIX}DE").performClick()
         composeRule.onNodeWithTag(EuTripTestTags.MODE_CAR).performClick()
+
+        composeRule.onNodeWithTag(EuTripTestTags.COUNTRY_SELECTOR_CARD).assertTextContains("Germany", substring = true)
         composeRule.onNodeWithTag(EuTripTestTags.SPEED_MOTORWAY).assertTextContains("No limit*", substring = true)
+        composeRule.onNodeWithTag(EuTripTestTags.SPEED_NO_LIMIT_NOTE).assertIsDisplayed()
     }
 
     @Test
-    fun vignetteCalculatorUpdatesForSwissTrailer() {
+    fun vignetteCalculatorUpdatesPinnedTotalForSwissTrailerAndResets() {
         val prefs = InMemoryEuTripPreferences()
         composeRule.setContent {
             EuTripApp(
@@ -72,24 +87,24 @@ class EuTripUiTest {
         }
 
         composeRule.onNodeWithTag(EuTripTestTags.NAV_VIGNETTES).performClick()
+        // Total is pinned and immediately visible
         composeRule.onNodeWithTag(EuTripTestTags.VIG_TOTAL).assertIsDisplayed()
 
-        // Scroll to CH card and enable it, then scroll back up to trailer switch
+        // Scroll to CH card and enable it, then toggle pinned trailer switch
         composeRule.onNodeWithTag(EuTripTestTags.LIST_VIGNETTES)
             .performScrollToNode(hasTestTag("${EuTripTestTags.VIG_TOGGLE_PREFIX}CH"))
         composeRule.onNodeWithTag("${EuTripTestTags.VIG_TOGGLE_PREFIX}CH").performClick()
-
-        composeRule.onNodeWithTag(EuTripTestTags.LIST_VIGNETTES)
-            .performScrollToNode(hasTestTag(EuTripTestTags.VIG_TRAILER_SWITCH))
         composeRule.onNodeWithTag(EuTripTestTags.VIG_TRAILER_SWITCH).performClick()
 
-        composeRule.onNodeWithTag(EuTripTestTags.LIST_VIGNETTES)
-            .performScrollToNode(hasText("+ separate trailer vignette included"))
         composeRule.onNodeWithText("+ separate trailer vignette included").assertIsDisplayed()
+
+        // Reset clears selected countries and displays empty prompt
+        composeRule.onNodeWithTag(EuTripTestTags.VIG_RESET_BTN).performClick()
+        composeRule.onNodeWithText("Tap countries below to estimate your route vignette cost.").assertIsDisplayed()
     }
 
     @Test
-    fun polishFinesShowsRecidivismAndLicenseSuspensionAlert() {
+    fun polishFinesUpdatesPinnedResultWithRecidivismAndSuspension() {
         val prefs = InMemoryEuTripPreferences()
         composeRule.setContent {
             EuTripApp(
@@ -104,15 +119,14 @@ class EuTripUiTest {
         composeRule.onNodeWithTag("${EuTripTestTags.FINE_BRACKET_PREFIX}u60").performClick()
         composeRule.onNodeWithTag(EuTripTestTags.FINE_RECIDIVISM_SWITCH).performClick()
 
-        composeRule.onNodeWithTag(EuTripTestTags.LIST_FINES)
-            .performScrollToNode(hasTestTag(EuTripTestTags.FINE_RESULT_AMOUNT))
+        // Pinned result updates immediately without scrolling
         composeRule.onNodeWithTag(EuTripTestTags.FINE_RESULT_AMOUNT).assertTextContains("3000", substring = true)
         composeRule.onNodeWithTag(EuTripTestTags.FINE_RESULT_POINTS).assertTextContains("13", substring = true)
         composeRule.onNodeWithTag(EuTripTestTags.FINE_LICENSE_LOSS_ALERT).assertIsDisplayed()
     }
 
     @Test
-    fun moreScreenHandlesChecklistLanguageAllSisterAppsAndPrivacy() {
+    fun moreScreenHandlesChecklistResetLanguageSisterAppsAndPrivacy() {
         val prefs = InMemoryEuTripPreferences()
         composeRule.setContent {
             EuTripApp(
@@ -127,6 +141,10 @@ class EuTripUiTest {
         composeRule.onNodeWithTag(EuTripTestTags.CHECKLIST_HEADER).assertTextContains("0 / 8", substring = true)
         composeRule.onNodeWithTag("${EuTripTestTags.CHECKLIST_ITEM_PREFIX}docs").performClick()
         composeRule.onNodeWithTag(EuTripTestTags.CHECKLIST_HEADER).assertTextContains("1 / 8", substring = true)
+
+        // Reset checklist back to 0 / 8
+        composeRule.onNodeWithTag(EuTripTestTags.CHECKLIST_RESET_BTN).performClick()
+        composeRule.onNodeWithTag(EuTripTestTags.CHECKLIST_HEADER).assertTextContains("0 / 8", substring = true)
 
         // Switch PL -> DE -> EN
         composeRule.onNodeWithTag(EuTripTestTags.LIST_MORE)
@@ -170,13 +188,9 @@ class EuTripUiTest {
         }
 
         composeRule.onNodeWithTag(EuTripTestTags.NAV_FINES).performClick()
-        composeRule.onNodeWithTag(EuTripTestTags.LIST_FINES)
-            .performScrollToNode(hasTestTag(EuTripTestTags.FINE_RESULT_AMOUNT))
         composeRule.onNodeWithTag(EuTripTestTags.FINE_RESULT_AMOUNT).assertIsDisplayed()
 
         restorationTester.emulateSavedInstanceStateRestore()
-        composeRule.onNodeWithTag(EuTripTestTags.LIST_FINES)
-            .performScrollToNode(hasTestTag(EuTripTestTags.FINE_RESULT_AMOUNT))
         composeRule.onNodeWithTag(EuTripTestTags.FINE_RESULT_AMOUNT).assertIsDisplayed()
     }
 }

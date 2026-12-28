@@ -1,5 +1,6 @@
 package com.dynox.eutrip.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -18,12 +19,14 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,6 +59,7 @@ fun VignettesScreen(
     selectedCountryCodes: Set<String>,
     lang: AppLang,
     onToggleCountry: (String) -> Unit,
+    onClearCountries: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -73,115 +77,74 @@ fun VignettesScreen(
         )
     }
 
-    LazyColumn(
-        modifier = modifier
-            .fillMaxSize()
-            .testTag(EuTripTestTags.LIST_VIGNETTES),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = stringResource(R.string.vig_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text = stringResource(R.string.vig_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+    val eVignetteCountries = remember(catalog.countries) {
+        catalog.countries.filter { it.vignette.tollType == TollType.E_VIGNETTE }
+    }
+    val otherCountries = remember(catalog.countries) {
+        catalog.countries.filter { it.vignette.tollType != TollType.E_VIGNETTE }
+    }
 
-        item {
-            SectionCard(
-                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
-                borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+    Column(modifier = modifier.fillMaxSize()) {
+        // Pinned live trip estimator header
+        Surface(
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 2.dp,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Shield,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(22.dp),
-                    )
-                    Text(
-                        text = stringResource(R.string.vig_warning_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-                Text(
-                    text = stringResource(R.string.vig_warning_body),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-
-        item {
-            SectionCard {
-                Text(
-                    text = stringResource(R.string.vig_calc_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    listOf(
-                        VignetteDuration.ONE_DAY to R.string.vig_duration_1d,
-                        VignetteDuration.TEN_DAYS to R.string.vig_duration_10d,
-                        VignetteDuration.MONTH to R.string.vig_duration_1m,
-                        VignetteDuration.YEAR to R.string.vig_duration_1y,
-                    ).forEach { (dur, labelRes) ->
-                        FilterChip(
-                            selected = duration == dur,
-                            onClick = { durationName = dur.name },
-                            label = { Text(stringResource(labelRes), maxLines = 1, softWrap = false) },
-                            modifier = Modifier.testTag("${EuTripTestTags.VIG_DURATION_PREFIX}${dur.name}"),
-                        )
-                    }
-                }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        text = stringResource(R.string.vig_trailer_toggle),
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Switch(
-                        checked = includeTrailer,
-                        onCheckedChange = { includeTrailer = it },
-                        modifier = Modifier.testTag(EuTripTestTags.VIG_TRAILER_SWITCH),
-                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.vig_title),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        if (summary.quotes.isNotEmpty()) {
+                            Text(
+                                text = summary.quotes.joinToString(" · ") { "${it.country.flag} ${it.country.code}" },
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    if (selectedCountryCodes.isNotEmpty()) {
+                        TextButton(
+                            onClick = onClearCountries,
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                            modifier = Modifier.testTag(EuTripTestTags.VIG_RESET_BTN),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.action_reset),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                    }
                 }
 
-                if (summary.quotes.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.vig_none_selected),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                } else {
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        modifier = Modifier.fillMaxWidth(),
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Column(
-                            modifier = Modifier.padding(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
+                        if (summary.quotes.isEmpty()) {
+                            Text(
+                                text = stringResource(R.string.vig_none_selected),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        } else {
                             Text(
                                 text = stringResource(
                                     R.string.vig_est_total,
@@ -193,26 +156,12 @@ fun VignettesScreen(
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.testTag(EuTripTestTags.VIG_TOTAL),
                             )
-                            summary.quotes.forEach { quote ->
-                                val tierLabel = quote.tier?.label(lang).orEmpty()
-                                val localFormatted = formatLocalPrice(quote.localTotal, quote.country.vignette.currency)
+                            if (summary.quotes.any { it.trailerExtraIncluded }) {
                                 Text(
-                                    text = buildString {
-                                        append("${quote.country.flag} ${quote.country.name(lang)} ($tierLabel): ")
-                                        append(localFormatted)
-                                        if (quote.trailerExtraIncluded) {
-                                            append(" · 2×")
-                                        }
-                                    },
-                                    style = MaterialTheme.typography.bodySmall,
+                                    text = stringResource(R.string.vig_ch_trailer_note),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary,
                                 )
-                                if (quote.trailerExtraIncluded) {
-                                    Text(
-                                        text = stringResource(R.string.vig_ch_trailer_note),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
                             }
                             Text(
                                 text = stringResource(R.string.vig_fx_note, catalog.fxReferenceDate),
@@ -220,19 +169,125 @@ fun VignettesScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
+
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            listOf(
+                                VignetteDuration.ONE_DAY to R.string.vig_duration_1d,
+                                VignetteDuration.TEN_DAYS to R.string.vig_duration_10d,
+                                VignetteDuration.MONTH to R.string.vig_duration_1m,
+                                VignetteDuration.YEAR to R.string.vig_duration_1y,
+                            ).forEach { (dur, labelRes) ->
+                                FilterChip(
+                                    selected = duration == dur,
+                                    onClick = { durationName = dur.name },
+                                    label = { Text(stringResource(labelRes), maxLines = 1, softWrap = false) },
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.vig_trailer_toggle),
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Switch(
+                                checked = includeTrailer,
+                                onCheckedChange = { includeTrailer = it },
+                                modifier = Modifier.testTag(EuTripTestTags.VIG_TRAILER_SWITCH),
+                            )
+                        }
                     }
                 }
             }
         }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        items(catalog.countries, key = { it.code }) { country ->
-            VignetteCountryCard(
-                country = country,
-                isSelected = country.code in selectedCountryCodes,
-                lang = lang,
-                onToggleSelect = { onToggleCountry(country.code) },
-                onOpenShop = { DynoxEcosystemLauncher.openUrl(context, country.vignette.officialUrl) },
-            )
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .testTag(EuTripTestTags.LIST_VIGNETTES),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
+                SectionCard(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
+                    borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.45f),
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Shield,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = stringResource(R.string.vig_warning_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                text = stringResource(R.string.vig_warning_body),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+
+            item {
+                Text(
+                    text = stringResource(R.string.vig_group_evig),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+
+            items(eVignetteCountries, key = { it.code }) { country ->
+                VignetteCountryCard(
+                    country = country,
+                    isSelected = country.code in selectedCountryCodes,
+                    lang = lang,
+                    onToggleSelect = { onToggleCountry(country.code) },
+                    onOpenShop = { DynoxEcosystemLauncher.openUrl(context, country.vignette.officialUrl) },
+                )
+            }
+
+            item {
+                Text(
+                    text = stringResource(R.string.vig_group_other),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+            }
+
+            items(otherCountries, key = { it.code }) { country ->
+                VignetteCountryCard(
+                    country = country,
+                    isSelected = false,
+                    lang = lang,
+                    onToggleSelect = {},
+                    onOpenShop = { DynoxEcosystemLauncher.openUrl(context, country.vignette.officialUrl) },
+                )
+            }
         }
     }
 }
@@ -247,14 +302,28 @@ private fun VignetteCountryCard(
     onOpenShop: () -> Unit,
 ) {
     val vig = country.vignette
+    val isEVig = vig.tollType == TollType.E_VIGNETTE
     val badgeRes = when (vig.tollType) {
         TollType.E_VIGNETTE -> R.string.vig_evig_badge
         TollType.FREE -> R.string.vig_free_badge
         TollType.DISTANCE -> R.string.vig_distance_badge
     }
-    SectionCard {
+    SectionCard(
+        borderColor = if (isEVig && isSelected) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.outlineVariant
+        },
+        containerColor = if (isEVig && isSelected) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.22f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        },
+    ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (isEVig) Modifier.clickable { onToggleSelect() } else Modifier),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -263,7 +332,7 @@ private fun VignetteCountryCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.weight(1f),
             ) {
-                if (vig.tollType == TollType.E_VIGNETTE) {
+                if (isEVig) {
                     Checkbox(
                         checked = isSelected,
                         onCheckedChange = { onToggleSelect() },
@@ -285,7 +354,7 @@ private fun VignetteCountryCard(
             }
             Surface(
                 shape = RoundedCornerShape(10.dp),
-                color = if (vig.tollType == TollType.E_VIGNETTE) {
+                color = if (isEVig) {
                     MaterialTheme.colorScheme.primaryContainer
                 } else {
                     MaterialTheme.colorScheme.surfaceContainerHigh
@@ -294,7 +363,7 @@ private fun VignetteCountryCard(
                 Text(
                     text = stringResource(badgeRes),
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (vig.tollType == TollType.E_VIGNETTE) {
+                    color = if (isEVig) {
                         MaterialTheme.colorScheme.onPrimaryContainer
                     } else {
                         MaterialTheme.colorScheme.onSurfaceVariant

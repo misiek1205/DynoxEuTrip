@@ -16,16 +16,21 @@
     <string name="speed_express">Schnellstr.</string>
     <string name="speed_motorway">Autobahn</string>
     <string name="speed_no_limit">Keines*</string>
+    <string name="speed_no_limit_footnote">* Richtgeschwindigkeit 130 km/h, sofern nicht beschildert</string>
+    <string name="country_change_btn">Ändern</string>
+    <string name="country_picker_title">Land wählen (12)</string>
+    <string name="country_vignette_shortcut">Vignetten &amp; Maut</string>
     <string name="alcohol_drl_title">Alkohol &amp; Licht</string>
     <string name="bac_general">Fahrer: %.1f‰</string>
     <string name="bac_novice">Fahranfänger: %.1f‰</string>
+    <string name="bac_zero_badge">0,0‰ — Nulltoleranz</string>
     <string name="drl_label">Tagfahrlicht</string>
     <string name="gear_title">Pflichtausrüstung &amp; Winter</string>
     <string name="winter_label">Winterreifen</string>
     <string name="eco_title">Umweltzonen &amp; Hinweis</string>
     <string name="verified_badge">Katalog v%1$s · geprüft %2$s</string>
-    <string name="open_official_source">Offizielle Quelle</string>
-    <string name="dial_112">112 anrufen (Notruf)</string>
+    <string name="open_official_source">Quelle</string>
+    <string name="dial_112">Notruf 112</string>
 
     <string name="vig_title">Vignetten &amp; Maut</string>
     <string name="vig_subtitle">Nur offizielle Shops — keine Vermittlergebühren</string>
@@ -45,6 +50,9 @@
     <string name="vig_evig_badge">E-Vignette</string>
     <string name="vig_ch_trailer_note">+ separate Anhänger-Vignette enthalten</string>
     <string name="vig_none_selected">Länder unten antippen, um die Routenmaut zu schätzen.</string>
+    <string name="vig_group_evig">E-Vignetten-Länder (für Route wählen)</string>
+    <string name="vig_group_other">Streckenmaut &amp; kostenlose Autobahnen</string>
+    <string name="action_reset">Leeren</string>
 
     <string name="fines_title">Bußgeldkatalog PL 2026</string>
     <string name="fines_subtitle">Tempo, Wiederholung 2× &amp; Punkte</string>
@@ -67,14 +75,14 @@
     <string name="dynox_promo_cta_open">Dynox öffnen</string>
     <string name="dynox_promo_cta_install">Dynox bei Play holen</string>
     <string name="more_appearance">Design</string>
-    <string name="theme_system">System</string>
+    <string name="theme_system">Auto</string>
     <string name="theme_dark">Dunkel</string>
     <string name="theme_light">Hell</string>
     <string name="more_text_size">Schriftgröße</string>
     <string name="text_size_standard">Standard</string>
     <string name="text_size_large">Groß</string>
     <string name="more_language">Sprache</string>
-    <string name="lang_system">System</string>
+    <string name="lang_system">Auto</string>
     <string name="lang_pl">PL</string>
     <string name="lang_en">EN</string>
     <string name="lang_de">DE</string>

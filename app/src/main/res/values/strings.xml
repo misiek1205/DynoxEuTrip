@@ -16,16 +16,21 @@
     <string name="speed_express">Express</string>
     <string name="speed_motorway">Motorway</string>
     <string name="speed_no_limit">No limit*</string>
+    <string name="speed_no_limit_footnote">* 130 km/h advisory unless a sign states otherwise</string>
+    <string name="country_change_btn">Change</string>
+    <string name="country_picker_title">Choose country (12)</string>
+    <string name="country_vignette_shortcut">Vignettes &amp; tolls</string>
     <string name="alcohol_drl_title">Alcohol &amp; lights</string>
     <string name="bac_general">Drivers: %.1f‰</string>
     <string name="bac_novice">Novice / young: %.1f‰</string>
+    <string name="bac_zero_badge">0.0‰ — zero tolerance</string>
     <string name="drl_label">Daytime lights</string>
     <string name="gear_title">Mandatory equipment &amp; winter</string>
     <string name="winter_label">Winter tires</string>
     <string name="eco_title">Eco zones &amp; key tip</string>
     <string name="verified_badge">Catalog v%1$s · verified %2$s</string>
-    <string name="open_official_source">Official source</string>
-    <string name="dial_112">Call 112 (Emergency)</string>
+    <string name="open_official_source">Source</string>
+    <string name="dial_112">Call 112</string>
 
     <string name="vig_title">Vignettes &amp; Tolls</string>
     <string name="vig_subtitle">Official government stores only — zero reseller fees</string>
@@ -45,6 +50,9 @@
     <string name="vig_evig_badge">e-Vignette</string>
     <string name="vig_ch_trailer_note">+ separate trailer vignette included</string>
     <string name="vig_none_selected">Tap countries below to estimate your route vignette cost.</string>
+    <string name="vig_group_evig">E-vignette countries (tap to include)</string>
+    <string name="vig_group_other">Distance tolls &amp; free motorways</string>
+    <string name="action_reset">Reset</string>
 
     <string name="fines_title">Polish Fine Tariff 2026</string>
     <string name="fines_subtitle">Speeding calculator, recidivism 2× &amp; penalty points</string>
@@ -67,14 +75,14 @@
     <string name="dynox_promo_cta_open">Open Dynox</string>
     <string name="dynox_promo_cta_install">Get Dynox on Play</string>
     <string name="more_appearance">Appearance</string>
-    <string name="theme_system">System</string>
+    <string name="theme_system">Auto</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_light">Light</string>
     <string name="more_text_size">Text size</string>
     <string name="text_size_standard">Standard</string>
     <string name="text_size_large">Large</string>
     <string name="more_language">Language</string>
-    <string name="lang_system">System</string>
+    <string name="lang_system">Auto</string>
     <string name="lang_pl">PL</string>
     <string name="lang_en">EN</string>
     <string name="lang_de">DE</string>
