@@ -1,0 +1,9 @@
+style:
+  UnusedPrivateFunction:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  UnusedPrivateClass:
+    active: true
+  WildcardImport:
+    active: true

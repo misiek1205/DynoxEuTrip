@@ -1,0 +1,44 @@
+name: Catalog Source Monitor
+
+on:
+  schedule:
+    # Every Monday at 07:00 UTC — verify official government vignette/rule URLs & catalog freshness
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monitor:
+    name: Check Official Government Sources & Freshness
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Run live catalog monitor
+        id: check
+        run: |
+          set +e
+          python3 scripts/check_catalog_sources.py --live 2>&1 | tee monitor_output.txt
+          EXIT_CODE=${PIPESTATUS[0]}
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          exit $EXIT_CODE
+
+      - name: Open or update tracking issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Catalog monitor: broken official URL or stale 2026 data"
+          BODY=$(printf "Automated weekly check detected issues in \`app/src/main/assets/eu_trip_catalog.json\`:\n\n\`\`\`\n%s\n\`\`\`\n\nRun: %s/%s/actions/runs/%s\n" "$(tail -n 60 monitor_output.txt)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+          fi

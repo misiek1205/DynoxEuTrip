@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Emerald highway shield -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M54,22L78,30v22c0,16 -10.5,29.5 -24,35c-13.5,-5.5 -24,-19 -24,-35V30z" />
+    <path
+        android:fillColor="#0B1310"
+        android:pathData="M54,27L73,33.5v18.5c0,13 -8.2,24 -19,29c-10.8,-5 -19,-16 -19,-29V33.5z" />
+    <group>
+        <clip-path
+            android:pathData="M54,27L73,33.5v18.5c0,13 -8.2,24 -19,29c-10.8,-5 -19,-16 -19,-29V33.5z" />
+        <!-- Road perspective lanes clipped strictly inside shield -->
+        <path
+            android:fillColor="#34D399"
+            android:pathData="M48,37h3l-7,36h-4z" />
+        <path
+            android:fillColor="#34D399"
+            android:pathData="M57,37h3l8,36h-4z" />
+        <!-- Dashed center line -->
+        <path
+            android:fillColor="#FBBF24"
+            android:pathData="M52.5,39h3v7h-3z" />
+        <path
+            android:fillColor="#FBBF24"
+            android:pathData="M52.5,50h3v8h-3z" />
+        <path
+            android:fillColor="#FBBF24"
+            android:pathData="M52.5,62h3v9h-3z" />
+    </group>
+</vector>
