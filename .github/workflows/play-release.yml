@@ -1,0 +1,280 @@
+name: Play Store Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Google Play target track"
+        type: choice
+        options:
+          - production
+          - internal
+          - alpha
+          - beta
+        default: production
+      release_status:
+        description: "Release status (auto = completed, or draft while first review is pending)"
+        type: choice
+        options:
+          - auto
+          - completed
+          - draft
+        default: auto
+      bump:
+        description: "Version bump mode (auto = feat->minor, else patch)"
+        type: choice
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+          - none
+        default: auto
+      upload_to_play:
+        description: "Upload signed AAB to Google Play Console"
+        type: boolean
+        default: true
+      publish_github_release:
+        description: "Archive signed AAB in GitHub Releases"
+        type: boolean
+        default: true
+      check_auth_only:
+        description: "Only verify Google Play API auth & permissions (no build, no upload)"
+        type: boolean
+        default: false
+      metadata_only:
+        description: "Only sync store listings & phone screenshots to Google Play (no build, no version bump)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: play-store-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Zero-Touch Play Release
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        vars.PLAY_AUTO_RELEASE == 'true' &&
+        !contains(github.event.head_commit.message, '[skip ci]') &&
+        !contains(github.event.head_commit.message, '[no-release]') &&
+        !startsWith(github.event.head_commit.message, 'chore(release):')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout (full history for release notes & tags)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Resolve effective release configuration
+        id: cfg
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "track=${{ inputs.track }}" >> "$GITHUB_OUTPUT"
+            echo "release_status=${{ inputs.release_status }}" >> "$GITHUB_OUTPUT"
+            echo "bump=${{ inputs.bump }}" >> "$GITHUB_OUTPUT"
+            echo "upload_to_play=${{ inputs.upload_to_play }}" >> "$GITHUB_OUTPUT"
+            echo "publish_github_release=${{ inputs.publish_github_release }}" >> "$GITHUB_OUTPUT"
+            echo "check_auth_only=${{ inputs.check_auth_only }}" >> "$GITHUB_OUTPUT"
+            echo "metadata_only=${{ inputs.metadata_only }}" >> "$GITHUB_OUTPUT"
+          else
+            TRACK="${PLAY_AUTO_TRACK:-production}"
+            echo "track=${TRACK}" >> "$GITHUB_OUTPUT"
+            echo "release_status=auto" >> "$GITHUB_OUTPUT"
+            echo "bump=auto" >> "$GITHUB_OUTPUT"
+            echo "upload_to_play=true" >> "$GITHUB_OUTPUT"
+            echo "publish_github_release=true" >> "$GITHUB_OUTPUT"
+            echo "check_auth_only=false" >> "$GITHUB_OUTPUT"
+            echo "metadata_only=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          PLAY_AUTO_TRACK: ${{ vars.PLAY_AUTO_TRACK }}
+
+      - name: Install Google Play Publishing API client
+        if: steps.cfg.outputs.upload_to_play == 'true' || steps.cfg.outputs.check_auth_only == 'true' || steps.cfg.outputs.metadata_only == 'true'
+        run: python3 -m pip install --quiet "google-api-python-client>=2.100.0" "google-auth>=2.22.0"
+
+      - name: Verify Google Play API authentication (read-only)
+        if: steps.cfg.outputs.check_auth_only == 'true'
+        id: auth_check
+        env:
+          GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python3 scripts/upload_to_play.py \
+            --check-auth \
+            --package-name "com.dynox.eutrip" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Sync Play Store listings & phone screenshots (metadata only)
+        if: steps.cfg.outputs.metadata_only == 'true' && steps.cfg.outputs.check_auth_only != 'true'
+        id: metadata_sync
+        env:
+          GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python3 scripts/upload_to_play.py \
+            --metadata-only \
+            --package-name "com.dynox.eutrip" \
+            --listings-dir "play_store/listings" \
+            --screenshots-dir "store-assets/screenshots" \
+            --icon-path "store-assets/ic_launcher_512.png" \
+            --feature-graphic-path "store-assets/feature_graphic_1024x500.png" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Prepare version bump & localized release notes
+        if: steps.cfg.outputs.check_auth_only != 'true' && steps.cfg.outputs.metadata_only != 'true'
+        id: version
+        env:
+          GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python3 scripts/prepare_auto_release.py \
+            --gradle-file "app/build.gradle.kts" \
+            --release-notes-dir "play_store/release-notes" \
+            --bump "${{ steps.cfg.outputs.bump }}" \
+            --package-name "com.dynox.eutrip" \
+            --query-play-max-code \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 21
+        if: steps.cfg.outputs.check_auth_only != 'true' && steps.cfg.outputs.metadata_only != 'true'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Android SDK 36
+        if: steps.cfg.outputs.check_auth_only != 'true' && steps.cfg.outputs.metadata_only != 'true'
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Setup Gradle
+        if: steps.cfg.outputs.check_auth_only != 'true' && steps.cfg.outputs.metadata_only != 'true'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        if: steps.cfg.outputs.check_auth_only != 'true' && steps.cfg.outputs.metadata_only != 'true'
+        run: chmod +x gradlew
+
+      - name: Pre-release quality gate (Scripts, Detekt, Lint & Unit/UI Tests)
+        if: steps.cfg.outputs.check_auth_only != 'true' && steps.cfg.outputs.metadata_only != 'true'
+        run: |
+          python3 -m unittest discover -s scripts -p "test_*.py" -v
+          ./gradlew :app:detektMain :app:lintDebug :app:testDebugUnitTest --no-daemon
+
+      - name: Decode upload keystore
+        if: steps.cfg.outputs.check_auth_only != 'true' && steps.cfg.outputs.metadata_only != 'true'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "${ANDROID_KEYSTORE_BASE64}" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 secret is missing."
+            exit 1
+          fi
+          printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${{ github.workspace }}/release.keystore"
+
+      - name: Build signed Release AAB
+        if: steps.cfg.outputs.check_auth_only != 'true' && steps.cfg.outputs.metadata_only != 'true'
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/release.keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          ./gradlew :app:bundleRelease --no-daemon
+          AAB="app/build/outputs/bundle/release/app-release.aab"
+          test -f "$AAB"
+          jarsigner -verify "$AAB" > /dev/null
+          ls -lh "$AAB"
+
+      - name: Remove decoded keystore from workspace
+        if: always()
+        run: rm -f "${{ github.workspace }}/release.keystore"
+
+      - name: Upload signed AAB to Google Play Console
+        if: steps.cfg.outputs.check_auth_only != 'true' && steps.cfg.outputs.metadata_only != 'true' && steps.cfg.outputs.upload_to_play == 'true'
+        id: play_upload
+        env:
+          GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "${GOOGLE_PLAY_SERVICE_ACCOUNT_JSON}" ]; then
+            echo "::error::GOOGLE_PLAY_SERVICE_ACCOUNT_JSON secret is missing."
+            exit 1
+          fi
+          python3 scripts/upload_to_play.py \
+            --aab "app/build/outputs/bundle/release/app-release.aab" \
+            --package-name "com.dynox.eutrip" \
+            --track "${{ steps.cfg.outputs.track }}" \
+            --status "${{ steps.cfg.outputs.release_status }}" \
+            --version-name "${{ steps.version.outputs.name }}" \
+            --release-notes-dir "play_store/release-notes" \
+            --listings-dir "play_store/listings" \
+            --screenshots-dir "store-assets/screenshots" \
+            --icon-path "store-assets/ic_launcher_512.png" \
+            --feature-graphic-path "store-assets/feature_graphic_1024x500.png" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Commit bumped version & release notes back to main
+        if: >-
+          steps.cfg.outputs.check_auth_only != 'true' &&
+          steps.cfg.outputs.metadata_only != 'true' &&
+          steps.version.outputs.changed == 'true' &&
+          github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/build.gradle.kts play_store/release-notes/pl-PL.txt play_store/release-notes/en-US.txt play_store/release-notes/de-DE.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): bump version to v${{ steps.version.outputs.name }} (build ${{ steps.version.outputs.code }}) [skip ci]"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Publish signed AAB to GitHub Release
+        if: steps.cfg.outputs.check_auth_only != 'true' && steps.cfg.outputs.metadata_only != 'true' && steps.cfg.outputs.publish_github_release == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          AAB="app/build/outputs/bundle/release/app-release.aab"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$AAB" --clobber
+          else
+            gh release create "$TAG" "$AAB" \
+              --title "Dynox Podróż UE & Winiety v${{ steps.version.outputs.name }} (build ${{ steps.version.outputs.code }})" \
+              --notes-file "play_store/release-notes/en-US.txt"
+          fi
+
+      - name: Release Summary
+        run: |
+          if [ "${{ steps.cfg.outputs.check_auth_only }}" = "true" ]; then
+            echo "## Google Play Auth Check — PASS" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Package: \`com.dynox.eutrip\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Max versionCode on Play: \`${{ steps.auth_check.outputs.max_version_code }}\`" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "${{ steps.cfg.outputs.metadata_only }}" = "true" ]; then
+            echo "## Google Play Metadata & Screenshots Sync — PASS" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Package: \`com.dynox.eutrip\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Listings updated: \`${{ steps.metadata_sync.outputs.listings_updated }}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Screenshots uploaded: \`${{ steps.metadata_sync.outputs.screenshots_uploaded }}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Sent for review: \`${{ steps.metadata_sync.outputs.sent_for_review }}\`" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## Dynox Podróż UE & Winiety Zero-Touch Release v${{ steps.version.outputs.name }} (build ${{ steps.version.outputs.code }})" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Trigger: \`${{ github.event_name }}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Version bump: \`${{ steps.version.outputs.previous_name }} (${{ steps.version.outputs.previous_code }}) → ${{ steps.version.outputs.name }} (${{ steps.version.outputs.code }})\` (\`${{ steps.version.outputs.bump_kind }}\`)" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Track: \`${{ steps.cfg.outputs.track }}\` (effective status: \`${{ steps.play_upload.outputs.effective_status || 'skipped' }}\`)" >> "$GITHUB_STEP_SUMMARY"
+            echo "- GitHub Release tag: \`${{ steps.version.outputs.tag }}\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
