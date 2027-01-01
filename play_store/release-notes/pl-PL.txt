@@ -1,5 +1,3 @@
-Pierwsze wydanie produkcyjne (katalog 2026.12):
-• Przepisy drogowe 12 krajów UE offline (limity dla auta i przyczepy, alkohol, światła, wyposażenie, strefy eko).
-• Kalkulator winiet 2026 (EUR/PLN) i bezpośrednie linki wyłącznie do oficjalnych rządowych sklepów.
-• Kalkulator mandatów PL 2026 z recydywą 2× i ostrzeżeniem o utracie prawa jazdy.
-• Checklista przed trasą, motyw jasny/ciemny oraz języki PL/EN/DE.
+Dynox Podróż UE & Winiety v1.0.1
+• Usprawnienia przepisów 12 krajów UE, kalkulatora winiet 2026 i taryfikatora mandatów PL.
+• Poprawki czytelności, stabilności i działania 100% offline.

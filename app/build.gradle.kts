@@ -36,8 +36,8 @@ android {
         applicationId = "com.dynox.eutrip"
         minSdk = 26
         targetSdk = 36
-        val defaultVersionCode = 1
-        val defaultVersionName = "1.0.0"
+        val defaultVersionCode = 2
+        val defaultVersionName = "1.0.1"
         versionCode = providers.gradleProperty("versionCode").map(String::toInt).getOrElse(defaultVersionCode)
         versionName = providers.gradleProperty("versionName").getOrElse(defaultVersionName)
 
