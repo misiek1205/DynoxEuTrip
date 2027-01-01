@@ -90,7 +90,8 @@
     <string name="more_offline_title">Dane offline i automatyczny monitoring</string>
     <string name="more_offline_body">Wszystkie przepisy, ceny i kalkulatory działają 100% offline — zero uprawnienia INTERNET, zero reklam i zero śledzenia. Oficjalne linki są monitorowane co tydzień przez GitHub Actions.</string>
     <string name="more_privacy_policy">Polityka prywatności (autoai-labs.com)</string>
+    <string name="more_eu_source_link">Oficjalne przepisy UE (europa.eu)</string>
     <string name="more_disclaimer_title">Nota informacyjna</string>
-    <string name="more_disclaimer_body">Dane pochodzą z oficjalnych źródeł i mają charakter pomocniczy. Zawsze obowiązują znaki drogowe oraz aktualne taryfy operatorów.</string>
+    <string name="more_disclaimer_body">Niezależna aplikacja — NIE reprezentuje żadnej instytucji państwowej ani rządowej. Dane pochodzą z publicznych źródeł urzędowych i mają charakter pomocniczy. Zawsze obowiązują znaki drogowe oraz aktualne taryfy operatorów.</string>
     <string name="more_version">Wersja %1$s · Katalog %2$s (%3$s)</string>
 </resources>

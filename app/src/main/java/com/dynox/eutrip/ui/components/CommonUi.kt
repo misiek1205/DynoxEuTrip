@@ -69,6 +69,7 @@ object EuTripTestTags {
     const val LANG_EN = "lang_en"
     const val LANG_DE = "lang_de"
     const val PRIVACY_ROW = "privacy_row"
+    const val OFFICIAL_EU_SOURCE_ROW = "official_eu_source_row"
 }
 
 @Composable

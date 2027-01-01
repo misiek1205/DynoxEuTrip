@@ -1,15 +1,34 @@
 Planning a road trip across Europe? Dynox EU Trip & Vignettes puts essential driving rules, 2026 official e-vignette prices, and the Polish fine tariff in one calm, uncluttered app — 100% offline, with zero ads and zero reseller markup.
 
+IMPORTANT DISCLAIMER: Dynox EU Trip & Vignettes is an independent informational app and does NOT represent any government entity. Information is compiled from public official sources for convenience — road signs and official operator portals always take precedence.
+
 • Driving rules for 12 European countries (offline)
 Poland, Germany, Czechia, Slovakia, Austria, Croatia, Italy, France, Switzerland, Slovenia, Hungary and the Netherlands. Check speed limits for cars and cars with trailers, alcohol limits, daytime lights, mandatory safety gear, winter tire rules and low-emission zones (Umweltplakette, Crit'Air, ZTL, LEZ).
 
 • Official 2026 vignettes & route estimator
-Estimate total vignette cost across your selected countries in EUR and PLN (1 day, 10 days, 1 month, annual), including Switzerland's second-vignette rule for trailers. Every store link points directly to the official government/operator portal (eDálnice, eznamka, ASFINAG, DARS, NÚSZ, Via, e-TOLL, HAC, Autostrade, Vinci) — no third-party broker fees.
+Estimate total vignette cost across your selected countries in EUR and PLN (1 day, 10 days, 1 month, annual), including Switzerland's second-vignette rule for trailers. Every store link points directly to the official government/operator portal — no third-party broker fees.
 
 • Polish 2026 fine tariff calculator
 Select a speeding bracket to see the exact fine, penalty points, 2× recidivism (repeat offense within 2 years), and 3-month license suspension warning above 50 km/h, plus a direct link to check points on gov.pl.
 
 • Pre-trip checklist & privacy-first design
-Check off 8 essential pre-trip steps stored locally. Zero INTERNET permission, zero accounts, zero ads, zero tracking. Official source URLs and catalog freshness are checked weekly by GitHub Actions.
+Check off 8 essential pre-trip steps stored locally. Zero INTERNET permission, zero accounts, zero ads, zero tracking.
 
-Disclaimer: Provided for convenience from official sources. Road signs and official portals always take precedence.
+Official data sources:
+• EU road rules (Your Europe): https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/index_en.htm
+• PL — penalty points (gov.pl): https://www.gov.pl/web/gov/sprawdz-swoje-punkty-karne
+• PL — e-TOLL: https://etoll.gov.pl/
+• DE — Autobahn GmbH: https://www.autobahn.de/
+• CZ — eDálnice: https://edalnice.gov.cz/
+• SK — eznamka: https://eznamka.sk/
+• AT — ASFINAG: https://shop.asfinag.at/
+• HR — HAC: https://www.hac.hr/
+• IT — Autostrade per l'Italia: https://www.autostrade.it/
+• FR — Crit'Air: https://www.certificat-air.gouv.fr/
+• FR — Vinci Autoroutes: https://www.vinci-autoroutes.com/fr/
+• CH — Via Portal (admin.ch): https://via.admin.ch/
+• SI — DARS e-vinjeta: https://evinjeta.dars.si/
+• HU — NÚSZ e-matrica: https://ematrica.nemzetiutdij.hu/
+• NL — Rijksoverheid: https://www.rijksoverheid.nl/onderwerpen/verkeersveiligheid
+
+Official source URLs and catalog freshness are checked weekly by GitHub Actions. Always verify current tariffs on the official portals above.

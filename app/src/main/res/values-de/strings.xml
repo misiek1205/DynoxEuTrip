@@ -90,7 +90,8 @@
     <string name="more_offline_title">Offline-Daten &amp; Überwachung</string>
     <string name="more_offline_body">100 % offline ohne INTERNET-Berechtigung, ohne Werbung und Tracking. Offizielle Links werden wöchentlich per GitHub Actions geprüft.</string>
     <string name="more_privacy_policy">Datenschutz (autoai-labs.com)</string>
+    <string name="more_eu_source_link">Offizielle EU-Verkehrsregeln (europa.eu)</string>
     <string name="more_disclaimer_title">Rechtlicher Hinweis</string>
-    <string name="more_disclaimer_body">Angaben aus offiziellen Quellen ohne Gewähr. Verkehrszeichen und offizielle Betreiberportale gelten vorrangig.</string>
+    <string name="more_disclaimer_body">Unabhängige App — vertritt KEINE staatliche oder behördliche Stelle. Angaben stammen aus öffentlichen offiziellen Quellen ohne Gewähr. Verkehrszeichen und offizielle Betreiberportale gelten vorrangig.</string>
     <string name="more_version">Version %1$s · Katalog %2$s (%3$s)</string>
 </resources>
