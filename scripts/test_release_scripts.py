@@ -3,12 +3,13 @@
 
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-from scripts import prepare_auto_release, upload_to_play
+from scripts import check_catalog_sources, prepare_auto_release, upload_to_play
 
 SAMPLE_GRADLE = """
 android {
@@ -131,6 +132,22 @@ class UploadToPlayTests(unittest.TestCase):
         self.assertEqual({item["language"] for item in listings}, {"pl-PL", "en-US", "de-DE"})
         notes = upload_to_play.load_release_notes(Path("play_store/release-notes"))
         self.assertEqual({item["language"] for item in notes}, {"pl-PL", "en-US", "de-DE"})
+
+    def test_full_descriptions_include_non_gov_disclaimer_and_all_catalog_urls(self) -> None:
+        catalog = json.loads(Path("app/src/main/assets/eu_trip_catalog.json").read_text(encoding="utf-8"))
+        urls = check_catalog_sources.collect_urls(catalog)
+        self.assertEqual(len(urls), 15)
+        expected_disclaimer = {
+            "pl-PL": "nie reprezentuje",
+            "en-US": "not represent any government",
+            "de-DE": "vertritt keine staatliche",
+        }
+        for locale, phrase in expected_disclaimer.items():
+            desc = Path(f"play_store/listings/{locale}/full_description.txt").read_text(encoding="utf-8")
+            self.assertLessEqual(len(desc), 4000, f"{locale} exceeds 4000 chars: {len(desc)}")
+            self.assertIn(phrase, desc.lower(), f"{locale} missing non-government disclaimer")
+            for url in urls:
+                self.assertIn(url, desc, f"{locale} missing official URL: {url}")
 
     def test_check_auth_deletes_temporary_edit(self) -> None:
         service = MagicMock()

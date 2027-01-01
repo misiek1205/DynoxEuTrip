@@ -90,7 +90,8 @@
     <string name="more_offline_title">Offline data &amp; automated monitoring</string>
     <string name="more_offline_body">All rules, prices and calculators work 100% offline with zero INTERNET permission, zero ads and zero tracking. Official links are monitored weekly by GitHub Actions.</string>
     <string name="more_privacy_policy">Privacy policy (autoai-labs.com)</string>
+    <string name="more_eu_source_link">Official EU road rules (europa.eu)</string>
     <string name="more_disclaimer_title">Legal notice</string>
-    <string name="more_disclaimer_body">Data is compiled from official sources for convenience and may change during the year. Road signs and official portals always take precedence.</string>
+    <string name="more_disclaimer_body">Independent app — does NOT represent any government entity. Information is compiled from official public sources for convenience and may change. Road signs and official portals always take precedence.</string>
     <string name="more_version">Version %1$s · Catalog %2$s (%3$s)</string>
 </resources>

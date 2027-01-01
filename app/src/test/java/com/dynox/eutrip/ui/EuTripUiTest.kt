@@ -172,6 +172,14 @@ class EuTripUiTest {
         composeRule.onNodeWithTag(EuTripTestTags.LIST_MORE)
             .performScrollToNode(hasTestTag(EuTripTestTags.PRIVACY_ROW))
         composeRule.onNodeWithTag(EuTripTestTags.PRIVACY_ROW).assertIsDisplayed()
+
+        composeRule.onNodeWithTag(EuTripTestTags.LIST_MORE)
+            .performScrollToNode(hasTestTag(EuTripTestTags.OFFICIAL_EU_SOURCE_ROW))
+        composeRule.onNodeWithTag(EuTripTestTags.OFFICIAL_EU_SOURCE_ROW).assertIsDisplayed()
+
+        composeRule.onNodeWithTag(EuTripTestTags.LIST_MORE)
+            .performScrollToNode(hasText("does NOT represent any government entity", substring = true))
+        composeRule.onNodeWithText("does NOT represent any government entity", substring = true).assertIsDisplayed()
     }
 
     @Test
