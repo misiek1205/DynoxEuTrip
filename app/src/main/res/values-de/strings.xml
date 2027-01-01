@@ -29,6 +29,7 @@
     <string name="winter_label">Winterreifen</string>
     <string name="eco_title">Umweltzonen &amp; Hinweis</string>
     <string name="verified_badge">Katalog v%1$s · geprüft %2$s</string>
+    <string name="non_gov_short_note">Unabhängige App — vertritt keine staatliche Stelle.</string>
     <string name="open_official_source">Quelle</string>
     <string name="dial_112">Notruf 112</string>
 

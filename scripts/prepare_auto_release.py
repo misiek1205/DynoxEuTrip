@@ -149,19 +149,19 @@ def format_release_notes(
     if locale == "pl-PL":
         header = f"Dynox Podróż UE & Winiety v{version_name}"
         fallback_bullets = [
-            "Usprawnienia kalkulatora akcyzy 2026, VAT, PCC-3 i generatora umów K/S PDF.",
+            "Usprawnienia przepisów 12 krajów UE, kalkulatora winiet 2026 i taryfikatora mandatów PL.",
             "Poprawki czytelności, stabilności i działania 100% offline.",
         ]
     elif locale == "de-DE":
-        header = f"Dynox Autoimport & Kaufvertrag v{version_name}"
+        header = f"Dynox EU-Reise & Vignetten v{version_name}"
         fallback_bullets = [
-            "Verbesserungen bei Importrechner, Kaufvertrag-PDF (PL/DE/EN) und Checkliste.",
+            "Verbesserungen bei 12 EU-Verkehrsregeln, Vignetten-Rechner 2026 und PL-Bußgeldkatalog.",
             "Stabilitäts-, Lesbarkeits- und Offline-Optimierungen.",
         ]
     else:
-        header = f"Dynox Car Import & Contract v{version_name}"
+        header = f"Dynox EU Trip & Vignettes v{version_name}"
         fallback_bullets = [
-            "Updates to the offline Poland car import calculator, K/S PDF contract generator, and checklist.",
+            "Updates to offline EU road rules for 12 countries, 2026 vignette estimator, and PL fine tariff.",
             "Readability, stability, and offline performance improvements.",
         ]
 
