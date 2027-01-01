@@ -29,6 +29,7 @@
     <string name="winter_label">Winter tires</string>
     <string name="eco_title">Eco zones &amp; key tip</string>
     <string name="verified_badge">Catalog v%1$s · verified %2$s</string>
+    <string name="non_gov_short_note">Independent app — does not represent any government entity.</string>
     <string name="open_official_source">Source</string>
     <string name="dial_112">Call 112</string>
 

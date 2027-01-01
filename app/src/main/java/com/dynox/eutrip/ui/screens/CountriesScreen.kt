@@ -501,6 +501,11 @@ fun CountriesScreen(
                         )
                     }
                     Text(
+                        text = stringResource(R.string.non_gov_short_note),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
                         text = country.emergencyNote,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

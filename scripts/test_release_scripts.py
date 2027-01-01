@@ -69,8 +69,8 @@ class PrepareAutoReleaseTests(unittest.TestCase):
             self.assertNotIn("[skip ci]", note)
             self.assertEqual(note.count("Symmetric danger arc"), 1)
         self.assertTrue(pl_notes.startswith("Dynox Podróż UE & Winiety v1.1.0"))
-        self.assertTrue(en_notes.startswith("Dynox Car Import & Contract v1.1.0"))
-        self.assertTrue(de_notes.startswith("Dynox Autoimport & Kaufvertrag v1.1.0"))
+        self.assertTrue(en_notes.startswith("Dynox EU Trip & Vignettes v1.1.0"))
+        self.assertTrue(de_notes.startswith("Dynox EU-Reise & Vignetten v1.1.0"))
 
     def test_main_dry_run_does_not_mutate_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
